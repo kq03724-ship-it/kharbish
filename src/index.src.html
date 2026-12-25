@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <title>خربش وخمّن</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="لعبتان لشخصين أونلاين: رسم وتخمين، وإكس أو. من أي جوال أو كمبيوتر وبدون تسجيل.">
-<meta property="og:title" content="خربش وخمّن"><meta property="og:description" content="تعال نلعب: رسم وتخمين أو إكس أو!">
+<meta name="description" content="ثلاث ألعاب لشخصين أونلاين: رسم وتخمين، وإكس أو، وإنسان حيوان نبات. من أي جوال أو كمبيوتر وبدون تسجيل.">
+<meta property="og:title" content="خربش وخمّن"><meta property="og:description" content="رسم وتخمين، إكس أو، وإنسان حيوان نبات. تعال نلعب!">
 <meta property="og:image" content="https://kharbish.netlify.app/og.png"><meta property="og:url" content="https://kharbish.netlify.app/"><meta name="theme-color" content="#ffc62e"><meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='54' r='42' fill='%23ff5a7d'/%3E%3Ccircle cx='36' cy='48' r='8' fill='%23fff'/%3E%3Ccircle cx='64' cy='48' r='8' fill='%23fff'/%3E%3Cpath d='M32 66q18 16 36 0' stroke='%23fff' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -75,8 +75,8 @@ label{display:grid;gap:4px}
 <p style="font-size:15px;text-align:center">أرسل الرابط ثم ارجع لهذه الصفحة وخلّها مفتوحة.</p></div>
 <div id="opts" style="display:grid;gap:12px"><div class="set"><span>اختر اللعبة</span><div class="seg" id="segG"></div></div>
 <div class="set" id="setX"><span>كم جولة؟</span><div class="seg" id="segX"></div></div>
-<div class="set" id="setR"><span>كم مرة يرسم كل واحد؟</span><div class="seg" id="segR"></div></div>
-<div class="set" id="setT"><span>وقت الرسم بالثواني</span><div class="seg" id="segT"></div></div>
+<div class="set" id="setR"><span id="lbR"></span><div class="seg" id="segR"></div></div>
+<div class="set" id="setT"><span id="lbT"></span><div class="seg" id="segT"></div></div>
 <button id="start" class="btn hot" disabled>ابدأ اللعب</button></div>
 <p id="guestWait" hidden style="text-align:center">صاحب الغرفة سيبدأ اللعبة الآن.</p>
 <p id="netst" role="status" style="font-size:15px;text-align:center"></p>
@@ -103,12 +103,18 @@ html.badge #play{padding-bottom:62px}html.badge .scr{padding-bottom:70px}
 #kit{display:flex;gap:6px;width:100%;max-width:520px}.t{flex:1;height:46px;border:3px solid var(--ink);border-radius:14px;background:#fff;display:grid;place-items:center;cursor:pointer;padding:0;touch-action:manipulation}.t[aria-pressed=true]{background:var(--ink);color:#fff}.t em{background:currentColor;border-radius:50%;display:block}.t svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 #gform{display:grid;grid-template-columns:1fr auto;gap:8px}
 #board{width:min(100cqw,100cqh,520px);aspect-ratio:1;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:8px}#board button{border:3px solid var(--ink);border-radius:20px;background:#fff;padding:14%;cursor:pointer;touch-action:manipulation}#board button:disabled{cursor:default}#board button.hit{background:var(--ink)}#board svg{width:100%;height:100%;display:block;animation:pop .25s}
+#ihn{width:100%;max-width:560px;max-height:100%;overflow:auto;background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:10px;display:grid;gap:8px}
+#ihn .keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}#ihn .keys button{border:3px solid var(--ink);border-radius:14px;background:var(--soft);min-height:50px;font-weight:800;font-size:24px;line-height:1;padding:0;cursor:pointer}#ihn .keys button:disabled{opacity:.3;cursor:default}
+#ihn .q{display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:48px}#ihn .q b{font-size:18px}#ihn .q input{min-height:46px;grid-column:2/4}#ihn .q output{background:var(--soft);border-radius:12px;padding:6px 12px;min-height:44px;font-size:18px;overflow-wrap:anywhere}
+#ihn .mk{width:52px;height:46px;border:3px solid var(--ink);border-radius:14px;background:var(--pink);cursor:pointer;padding:8px}#ihn .mk[aria-pressed=true]{background:var(--teal)}#ihn .mk:disabled{cursor:default;opacity:.55}#ihn .mk svg{width:100%;height:100%;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;display:block}
+#ihn .mk path+path,#ihn .mk[aria-pressed=true] path{display:none}#ihn .mk[aria-pressed=true] path+path{display:inline}
+#ihn p{text-align:center}#ihn .big{font-size:26px;text-align:center;line-height:1.25}
 #away{position:absolute;inset-inline:0;top:8px;margin:auto;width:fit-content;background:var(--bad);color:#fff;border-radius:14px;padding:4px 14px;z-index:3}
 </style>
 <main id="play" hidden>
 <div class="top"><div class="pl" id="plA"></div><div id="clock" role="timer" aria-label="الوقت المتبقي"><span id="sec"></span></div><div class="pl b" id="plB"></div></div>
 <div id="wordrow"><span id="wlabel"></span><div id="mask"></div></div>
-<div id="stage"><div id="away" role="status" hidden>انقطع صديقك، الوقت متوقف حتى يرجع</div><div id="sheet"><canvas id="cv" width="1000" height="800" aria-label="لوحة الرسم"></canvas><div id="over" class="over" hidden></div></div><div id="board" hidden></div></div>
+<div id="stage"><div id="away" role="status" hidden>انقطع صديقك، الوقت متوقف حتى يرجع</div><div id="sheet"><canvas id="cv" width="1000" height="800" aria-label="لوحة الرسم"></canvas><div id="over" class="over" hidden></div></div><div id="board" hidden></div><div id="ihn" hidden></div></div>
 <div id="feed" aria-live="polite"></div>
 <div id="tools"><div id="cols"></div><div id="kit"><div id="sizes" style="display:contents"></div>
 <button class="t" id="eras" aria-label="ممحاة" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 20h12M4 14l9-9 7 7-8 8H9z"/></svg></button>
@@ -132,6 +138,7 @@ html.badge #play{padding-bottom:62px}html.badge .scr{padding-bottom:70px}
 const RELAYS=['wss://public.cloud.shiftr.io:443/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const $=i=>document.getElementById(i),now=()=>performance.now(),other=r=>r==='a'?'b':'a';
 const COL=['#2a1747','#e5263f','#ff8a00','#ffd21f','#2fae4e','#23a9e8','#3b48d6','#a34ad1','#ff7fb0','#8a5a34'],SIZE=[6,14,32,60],LV=['سهلة','متوسطة','صعبة'],MULT=[1,1.5,2];
+const GAMES={draw:'رسم وتخمين',xo:'إكس أو',ihn:'إنسان حيوان'},CATS=['إنسان','حيوان','نبات','جماد','بلاد'],LETTERS=[...'ابتجحخدرزسشصطعغفقكلمنهوي'];
 const store={get(k,s=sessionStorage){try{return JSON.parse(s.getItem(k))}catch{return null}},set(k,v,s=sessionStorage){try{s.setItem(k,JSON.stringify(v))}catch{}},del(k){try{sessionStorage.removeItem(k)}catch{}}};
 const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[x%31]).join('');
 
@@ -186,16 +193,18 @@ case'pt':if(mine()||m.turn!==G.S.turn)break;{let o=G.ops[m.n];if(!o){if(m.n!==G.
 case'cut':if(!mine()&&m.turn===G.S.turn){G.ops.length=Math.min(G.ops.length,m.n);paint()}break;
 case'clr':if(!mine()&&m.turn===G.S.turn){G.ops[m.n]={x:1};paint()}break;
 case'guess':judge(String(m.t).slice(0,30));break;
+case'ans':if(G.S.phase==='hplay'&&m.turn===G.S.turn&&G.S.who!==G.role&&Array.isArray(m.v)){live=m.v.map(x=>String(x||'').slice(0,24));render()}break;
 case'res':say(m.t,m.near);if(m.near)beep(520,.1);break;
 case'again':if(G.role==='a'&&G.S.phase==='end')newGame();break;
 case'bye':peerOn=false;lastSeen=-1e9;toast('خرج صديقك من الغرفة');render();break}}
 const clean=s=>String(s||'صديقك').slice(0,14);
-function see(){const was=peerOn;lastSeen=now();peerOn=true;if(!was){beep(660,.08);render();if(mine()&&['draw','pick'].includes(G.S.phase))setTimeout(()=>G&&push({}),50)}}
+function see(){const was=peerOn;lastSeen=now();peerOn=true;if(!was){beep(660,.08);render();if(mine()&&['draw','pick','hpick','hplay','hjudge'].includes(G.S.phase))setTimeout(()=>G&&push({}),50)}}
 function take(S,ops){
  if(!S||typeof S!=='object')return;
  if(S.rev>G.S.rev){const t=S.turn!==G.S.turn||S.phase==='lobby',ph=G.S.phase;G.S=S;endsAt=now()+(+S.left||0);if(t){G.ops=[];feed=[];pen=null}
   if(S.phase==='reveal'&&ph!=='reveal'){keep();beep(S.gain?.g?880:220,.25)}
-  if(S.turn===1&&S.phase!==ph&&(S.phase==='pick'||S.phase==='xo'))G.hist=[];
+  if(S.turn===1&&S.phase!==ph&&['pick','xo','hpick'].includes(S.phase))G.hist=[];
+  if(S.phase[0]==='h'&&S.phase!==ph)beep(S.phase==='hshow'?(S.gain>20?880:330):620,.12);
   if(S.phase==='xo'&&ph==='xo')beep(520,.07);if(S.phase==='xowin'&&ph!=='xowin')beep(S.line?220:330,.25);
   if(S.phase==='pick'&&mine())myPick();}
  if(ops&&!mine()&&S.turn===G.S.turn)G.ops=ops;
@@ -204,7 +213,8 @@ function take(S,ops){
 /* ---------- game rules (the person drawing runs the turn) ---------- */
 const norm=s=>s.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').trim().split(/\s+/).map(w=>w.length>4&&w.startsWith('ال')?w.slice(2):w).join('');
 function lev(a,b){let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=r[0];r[0]=i;for(let j=1;j<=b.length;j++){const t=r[j];r[j]=Math.min(r[j]+1,r[j-1]+1,p+(a[i-1]!==b[j-1]));p=t}}return r.at(-1)}
-function newGame(){if(G.S.game==='xo'){G.hist=[];G.ops=[];feed=[];return push({phase:'xo',turn:1,starter:'a',drawer:'a',score:{a:0,b:0},board:Array(9).fill(''),line:null})}
+function newGame(){if(G.S.game==='ihn'){G.hist=[];G.ops=[];feed=[];endsAt=now()+20000;return push({phase:'hpick',turn:1,who:'a',drawer:'b',score:{a:0,b:0},used:[],letter:'',ans:[],marks:[],gain:null})}
+ if(G.S.game==='xo'){G.hist=[];G.ops=[];feed=[];return push({phase:'xo',turn:1,starter:'a',drawer:'a',score:{a:0,b:0},board:Array(9).fill(''),line:null})}
  G.hist=[];G.ops=[];feed=[];endsAt=now()+15000;push({phase:'pick',turn:1,drawer:'a',score:{a:0,b:0},mask:[],word:null,gain:null,used:G.S.used.slice(-120)});myPick()}
 function myPick(){if(!mine())return;G.ops=[];G.secret=null;choices=[0,1,2].map(l=>{const f=WORDS[l].map((w,i)=>[l,i,w]).filter(x=>!G.S.used.includes(l+'-'+x[1])),p=f.length?f:WORDS[l].map((w,i)=>[l,i,w]);return p[Math.random()*p.length|0]});endsAt=now()+15000;render();paint()}
 function choose(c){if(!c||!mine()||G.S.phase!=='pick')return;G.secret={w:c[2],l:c[0]};choices=null;endsAt=now()+G.S.secs*1000;push({phase:'draw',lvl:c[0],mask:[...c[2]].map(x=>x===' '?' ':'_'),used:[...G.S.used,c[0]+'-'+c[1]]});paint()}
@@ -220,6 +230,30 @@ function xoNext(){const S=G.S;if(S.turn>=S.xr)return push({phase:'end'});const s
 $('board').innerHTML=Array(9).fill('<button></button>').join('');$('board').onclick=e=>{const b=e.target.closest('button');if(b)move([...$('board').children].indexOf(b))};
 const MARK={a:'<svg viewBox="0 0 100 100"><path d="M14 14l72 72M86 14L14 86" stroke="#0fb5a5" stroke-width="20" stroke-linecap="round"/></svg>',b:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="none" stroke="#ff5a7d" stroke-width="20"/></svg>'};
 function drawBoard(S){[...$('board').children].forEach((c,i)=>{const v=S.board[i]||'';if(c.dataset.v!==v){c.dataset.v=v;c.innerHTML=MARK[v]||''}c.classList.toggle('hit',!!S.line?.includes(i));c.disabled=!!v||S.phase!=='xo'||!mine();c.ariaLabel=`خانة ${i+1}: ${v==='a'?'إكس':v==='b'?'أو':'فارغة'}`})}
+/* insan-hayawan: the opponent picks a letter, S.who answers, the opponent marks. S.drawer is always whoever must act. */
+let live=[],marks=[],draft=[],ansT=0;
+const starts=(w,l)=>{const c=x=>x.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآٱ]/g,'ا').trim(),t=c(w);return t.length>1&&(t[0]===l||(t.startsWith('ال')&&t[2]===l))};
+function hLetter(l){const S=G.S;if(S.phase!=='hpick'||!mine()||S.used.includes(l))return;endsAt=now()+S.secs*1000;push({phase:'hplay',drawer:S.who,letter:l,used:[...S.used,l],ans:[]})}
+function hSend(){const S=G.S;if(S.phase!=='hplay'||!mine())return;const ans=CATS.map((_,i)=>String(draft[i]||'').trim().slice(0,24));endsAt=now()+60000;push({phase:'hjudge',drawer:other(S.who),ans})}
+function hJudge(all){const S=G.S;if(S.phase!=='hjudge'||!mine())return;const m=S.ans.map((a,i)=>!!a&&(all||!!marks[i])),n=m.filter(Boolean).length,g=n*10+(n===5?10:0),score={...S.score};score[S.who]+=g;endsAt=now()+6000;push({phase:'hshow',marks:m,gain:g,score});beep(n>2?880:330,.2)}
+function hNext(){const S=G.S;if(S.turn>=S.rounds*2)return push({phase:'end'});endsAt=now()+20000;push({phase:'hpick',turn:S.turn+1,who:other(S.who),drawer:S.who,letter:'',ans:[],marks:[],gain:null})}
+const VX='<svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/><path d="M4 13l5 6L20 5"/></svg>';let hk='';
+function drawIhn(S,d,n){const box=$('ihn'),k=[S.phase,S.turn,d,G.code].join();
+ $('wlabel').textContent=S.phase==='hpick'?(d?`اختر حرفاً لـ ${n[S.who]}`:`${n[S.drawer]} يختار لك حرفاً`):S.phase==='hplay'?(d?`اكتب بحرف «${S.letter}»`:`${n[S.who]} يكتب بحرف «${S.letter}»`):S.phase==='hjudge'?(d?`صحّح إجابات ${n[S.who]} · حرف «${S.letter}»`:`${n[S.drawer]} يصحّح إجاباتك`):`${n[S.who]} \u2066+${S.gain}\u2069`;
+ if(k===hk){if(S.phase==='hplay'&&!d)box.querySelectorAll('output').forEach((o,i)=>o.textContent=live[i]||'…');return}
+ hk=k;box.replaceChildren();
+ const rows=f=>CATS.forEach((c,i)=>{const q=el('div','','q');q.append(el('b',c));f(q,i,c);box.append(q)});
+ if(S.phase==='hpick'){live=[];draft=[];store.del('rkd');if(d){const g=el('div','','keys');for(const l of LETTERS){const b=el('button',l);b.disabled=S.used.includes(l);b.onclick=()=>hLetter(l);g.append(b)}box.append(g)}else{const f=el('div','');f.innerHTML=face(S.drawer);f.style.cssText='width:96px;margin:auto';box.append(f,el('p',`الدور ${S.turn} من ${S.rounds*2}. جهّز نفسك!`,'big'),el('p','اكتب إنسان وحيوان ونبات وجماد وبلاد بنفس الحرف.'))}}
+ else if(S.phase==='hplay'){if(d){const sv=store.get('rkd');if(sv&&sv.t===S.turn&&sv.c===G.code)draft=sv.v;
+   rows((q,i,c)=>{const x=document.createElement('input');x.type='text';x.maxLength=24;x.id='h'+i;x.autocomplete='off';x.enterKeyHint=i<4?'next':'send';x.ariaLabel=c;x.value=draft[i]||'';if(i===4)x.placeholder='دولة أو مدينة';
+    x.oninput=()=>{draft[i]=x.value;store.set('rkd',{t:S.turn,c:G.code,v:draft});clearTimeout(ansT);ansT=setTimeout(()=>G&&Net.send('ans',{turn:S.turn,v:draft}),250)};
+    x.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();i<4?$('h'+(i+1)).focus():hSend()}};q.append(x)});
+   const b=el('button','خلصت','btn hot');b.id='hsend';b.onclick=hSend;box.append(b);$('h0').focus({preventScroll:true})}
+  else rows((q,i)=>{const o=el('output',live[i]||'…');o.style.gridColumn='2/4';q.append(o)})}
+ else{const j=S.phase==='hjudge';if(j)marks=S.ans.map(a=>starts(a,S.letter));
+  rows((q,i)=>{const a=S.ans[i],ok=j?marks[i]:S.marks[i];q.append(el('output',a||'فارغة'));if(j&&!d)return q.lastChild.style.gridColumn='2/4';const b=el('button','','mk');b.innerHTML=VX;b.ariaPressed=!!ok;b.ariaLabel=CATS[i]+': صح';b.disabled=!j||!a;b.onclick=()=>{marks[i]=!marks[i];b.ariaPressed=marks[i];};q.append(b)});
+  if(j&&d){const w=el('div','','row'),all=el('button','كلها صح','btn go'),ok=el('button','اعتمد التصحيح','btn hot');all.id='hall';ok.id='hok';all.onclick=()=>hJudge(true);ok.onclick=()=>hJudge(false);w.append(all,ok);box.append(w)}
+  else box.append(el('p',j?'انتظر التصحيح…':S.gain===60?'خمسة من خمسة! معها 10 نقاط إضافية':S.marks.filter(Boolean).length+' من 5 صحيحة'))}}
 let prev=now();
 setInterval(()=>{const t=now(),dt=t-prev;prev=t;if(!G)return;const S=G.S;
  if(peerOn&&t-lastSeen>7000){peerOn=false;render()}
@@ -229,7 +263,7 @@ setInterval(()=>{const t=now(),dt=t-prev;prev=t;if(!G)return;const S=G.S;
  if(S.phase==='pick'&&left<=0)choose(choices?.[0]);
  else if(S.phase==='draw'){if(left<=0)return finish(false);const f=left/(S.secs*1000),open=S.mask.filter(x=>x!=='_'&&x!==' ').length,len=S.mask.filter(x=>x!==' ').length,want=len<3?0:f<.25&&len>3?2:f<.5?1:0;
   if(open<want){const hid=S.mask.map((x,i)=>x==='_'?i:-1).filter(i=>i>=0),i=hid[Math.random()*hid.length|0],mk=[...S.mask];mk[i]=[...G.secret.w][i];push({mask:mk})}}
- else if(S.phase==='reveal'&&left<=0)next();else if(S.phase==='xowin'&&left<=0)xoNext()},200);
+ else if(S.phase==='reveal'&&left<=0)next();else if(S.phase==='xowin'&&left<=0)xoNext();else if(left<=0){if(S.phase==='hpick'){const f=LETTERS.filter(l=>!S.used.includes(l));hLetter(f[Math.random()*f.length|0])}else if(S.phase==='hplay')hSend();else if(S.phase==='hjudge')hJudge(false);else if(S.phase==='hshow')hNext()}},200);
 setInterval(()=>{beat();if(G)save()},2000);
 setInterval(()=>{if(!G||G.S.phase!=='lobby')return;const n=Net.cl.filter(c=>c.connected).length,t=n?`الاتصال جاهز (${n} من ${RELAYS.length})`:'جارٍ الاتصال بالخادم…';if($('netst').textContent!==t)$('netst').textContent=t},500);
 
@@ -264,24 +298,24 @@ const el=(t,txt,c)=>{const e=document.createElement(t);e.textContent=txt;if(c)e.
 function show(id){for(const s of['home','lobby','play','end'])$(s).hidden=s!==id}
 function say(t,near){feed.unshift({t,near});feed.length=Math.min(feed.length,8);drawFeed()}
 function drawFeed(){$('feed').replaceChildren(...feed.map(f=>el('span',f.near?f.t+' · قريب جداً!':f.t,f.near?'near':'')))}
-function clock(){if(!G)return;if(G.S.phase.startsWith('xo')){$('sec').textContent=G.S.turn+'/'+G.S.xr;$('clock').style.setProperty('--p','100%');$('clock').classList.remove('low');return}const S=G.S,l=Math.max(0,endsAt-now()),tot=S.phase==='draw'?S.secs:S.phase==='pick'?15:6,s=Math.min(tot,Math.ceil(l/1000));$('sec').textContent=s;$('clock').style.setProperty('--p',Math.min(100,l/tot/10)+'%');const low=S.phase==='draw'&&s<=10;$('clock').classList.toggle('low',low);if(low&&s!==wasLow&&s>0&&peerOn)beep(440,.05);wasLow=s;if($('cd'))$('cd').textContent=s}
+function clock(){if(!G)return;if(G.S.phase.startsWith('xo')){$('sec').textContent=G.S.turn+'/'+G.S.xr;$('clock').style.setProperty('--p','100%');$('clock').classList.remove('low');return}const S=G.S,l=Math.max(0,endsAt-now()),tot={draw:S.secs,pick:15,hpick:20,hplay:S.secs,hjudge:60}[S.phase]||6,s=Math.min(tot,Math.ceil(l/1000));$('sec').textContent=s;$('clock').style.setProperty('--p',Math.min(100,l/tot/10)+'%');const low=(S.phase==='draw'||S.phase==='hplay')&&s<=10;$('clock').classList.toggle('low',low);if(low&&s!==wasLow&&s>0&&peerOn)beep(440,.05);wasLow=s;if($('cd'))$('cd').textContent=s}
 function segs(id,key,vals,lab){$(id).innerHTML=vals.map((v,i)=>`<button data-v="${v}" aria-pressed="${G.S[key]===v}">${lab?lab[i]:v}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b)push({[key]:lab?b.dataset.v:+b.dataset.v})}}
 let shown='';
 function render(){if(!G)return show('home');const S=G.S,n=G.names,me=G.role;
  if(S.phase==='lobby'){show('lobby');const both=peerOn&&G.peer;$('avA').innerHTML=face('a');$('avB').innerHTML=face('b');$('nmA').textContent=n.a||'…';$('nmB').textContent=n.b||'…';$('avB').parentNode.classList.toggle('off',!(me==='b'||both));$('avA').parentNode.classList.toggle('off',me==='b'&&!both);
-  $('lobTitle').textContent=both?'جاهزون للعب!':me==='a'?'بانتظار صديقك':'جارٍ دخول الغرفة…';$('invite').hidden=me==='b'||both;$('opts').hidden=me==='b';$('guestWait').textContent=`صاحب الغرفة سيبدأ لعبة «${S.game==='xo'?'إكس أو':'رسم وتخمين'}» الآن.`;$('guestWait').hidden=!(me==='b'&&both);$('start').disabled=!both;$('codeBig').textContent=G.code;
+  $('lobTitle').textContent=both?'جاهزون للعب!':me==='a'?'بانتظار صديقك':'جارٍ دخول الغرفة…';$('invite').hidden=me==='b'||both;$('opts').hidden=me==='b';$('guestWait').textContent=`صاحب الغرفة سيبدأ لعبة «${GAMES[S.game]||''}» الآن.`;$('guestWait').hidden=!(me==='b'&&both);$('start').disabled=!both;$('codeBig').textContent=G.code;
   const u=link();$('wa').href='https://wa.me/?text='+encodeURIComponent('تعال نلعب خربش وخمّن! رمز الغرفة '+G.code+(u?'\n'+u:''));
-  if(me==='a'){const x=S.game==='xo';$('setX').hidden=!x;$('setR').hidden=$('setT').hidden=x;segs('segG','game',['draw','xo'],['رسم وتخمين','إكس أو']);segs('segX','xr',[1,3,5,7]);segs('segR','rounds',[2,3,4,5]);segs('segT','secs',[60,80,120])}return}
+  if(me==='a'){const x=S.game==='xo';$('setX').hidden=!x;$('setR').hidden=$('setT').hidden=x;const h=S.game==='ihn';$('lbR').textContent=h?'كم دور لكل واحد؟':'كم مرة يرسم كل واحد؟';$('lbT').textContent=h?'وقت الإجابة بالثواني':'وقت الرسم بالثواني';segs('segG','game',Object.keys(GAMES),Object.values(GAMES));segs('segX','xr',[1,3,5,7]);segs('segR','rounds',[2,3,4,5]);segs('segT','secs',[60,80,120])}return}
  if(S.phase==='end'){if(shown!=='end'+S.rev){shown='end'+S.rev;const{a,b}=S.score,w=a===b?null:a>b?'a':'b';$('win').textContent=!w?'تعادل! أنتما بنفس القوة':w===me?'مبروك، فزت!':'فاز '+n[w];
   for(const r of['a','b']){const R=r.toUpperCase();$('e'+R).innerHTML=face(r,!w||w===r?'win':'sad');$('en'+R).textContent=n[r];$('es'+R).textContent=S.score[r]}
   $('gal').replaceChildren(...G.hist.map(h=>{const f=el('figure',''),c=document.createElement('canvas');c.width=500;c.height=400;const x=c.getContext('2d');x.scale(.5,.5);drawAll(x,h.ops);f.append(c,el('figcaption',h.w+' · رسم '+n[h.by]+(h.ok?'':' (ما انعرفت)')));return f}))}
   $('again').disabled=!peerOn;$('swap').hidden=me!=='a';$('galh').hidden=!G.hist.length;show('end');return}
- show('play');const d=mine(),xo=S.phase.startsWith('xo');$('sheet').hidden=$('feed').hidden=xo;$('board').hidden=!xo;
- for(const r of['a','b']){const p=$('pl'+r.toUpperCase());p.innerHTML=face(r);const s=el('span','');s.append(el('i',n[r]),el('b',S.score[r]));p.append(s);p.classList.toggle('on',r===S.drawer)}
+ show('play');const d=mine(),ih=S.phase[0]==='h',xo=S.phase.startsWith('xo')||ih;$('sheet').hidden=$('feed').hidden=xo;$('board').hidden=!xo||ih;$('ihn').hidden=!ih;
+ for(const r of['a','b']){const p=$('pl'+r.toUpperCase());p.innerHTML=face(r);const s=el('span','');s.append(el('i',n[r]),el('b',S.score[r]));p.append(s);p.classList.toggle('on',r===(ih?S.who:S.drawer))}
  $('away').hidden=peerOn;$('tools').hidden=!d||xo;$('gform').hidden=d||xo;$('cv').classList.toggle('can',canDraw());
  $('wlabel').textContent=S.phase==='pick'?`الجولة ${S.turn} من ${S.rounds*2}`:d&&S.phase==='draw'?'ارسم: '+(G.secret?.w||''):S.phase==='draw'?'':'الكلمة: '+(S.word||'');$('wlabel').style.cssText=S.phase==='pick'?'':'font-size:24px;font-weight:800';
  $('mask').replaceChildren(...(S.phase==='draw'&&!d?S.mask.map(c=>c===' '?el('u',''):el('i',c==='_'?'':c)):[]));
- if(xo){$('mask').replaceChildren();$('wlabel').style.cssText='font-size:24px;font-weight:800';const w=S.line&&S.board[S.line[0]];$('wlabel').textContent=S.phase==='xo'?(d?'دورك! علامتك '+(me==='a'?'إكس':'أو'):'دور '+n[S.drawer]):!w?'تعادل في هذه الجولة':w===me?'فزت بالجولة!':'الجولة لـ '+n[w];drawBoard(S);shown='';clock();return}
+ if(xo){$('mask').replaceChildren();$('wlabel').style.cssText='font-size:22px;font-weight:800;text-align:center;line-height:1.25';if(ih){drawIhn(S,d,n);shown='';clock();return}const w=S.line&&S.board[S.line[0]];$('wlabel').textContent=S.phase==='xo'?(d?'دورك! علامتك '+(me==='a'?'إكس':'أو'):'دور '+n[S.drawer]):!w?'تعادل في هذه الجولة':w===me?'فزت بالجولة!':'الجولة لـ '+n[w];drawBoard(S);shown='';clock();return}
  const key=S.phase+S.turn+d+(choices?.[0]?.[2]||'');if(key!==shown){shown=key;over(S,d);if(S.phase==='draw'&&!d&&matchMedia('(hover:hover)').matches)$('guess').focus();if(S.phase!=='draw')$('guess').value=''}
  drawFeed();clock()}
 function over(S,d){const o=$('over');o.hidden=S.phase==='draw';o.replaceChildren();if(S.phase==='pick'){

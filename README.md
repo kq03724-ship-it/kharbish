@@ -1,6 +1,6 @@
 # Kharbish (خربش وخمّن)
 
-Two Arabic two-player online games in one room: drawing and guessing, and X and O.
+Three Arabic two-player online games in one room: drawing and guessing, X and O, and Insan-Hayawan (name, animal, plant, object, place by letter).
 
 - Play: https://kharbish.netlify.app/
 - Edit `src/index.src.html` (page and game) or `src/words.js` (word list), then run `npm install && npm run build` to rebuild `index.html`.
