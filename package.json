@@ -1,0 +1,1 @@
+{"name":"kharbish","private":true,"scripts":{"build":"node build.cjs"},"devDependencies":{"mqtt":"5.18.1","@fontsource/baloo-bhaijaan-2":"5.3.1"}}
